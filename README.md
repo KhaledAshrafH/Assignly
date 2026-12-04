@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/readme-cover.webp" alt="Task Management System cover" width="100%" />
+<img src="assets/readme-cover.webp" alt="Assignly cover" width="100%" />
 
-# Task Management System
+# Assignly
 
 **Secure Spring Boot REST API for tasks: JWT auth, assignment, search, history and e-mail notifications.**
 
@@ -23,7 +23,7 @@
 
 ## 📖 About
 
-**Task Management System** is a production-style REST backend built for the **Banque Misr** backend challenge. Users can create, assign, track and search tasks. Every change is audited, users get in-app and e-mail notifications, and access is secured with JWT and role-based authorisation.
+**Assignly** is a production-style REST backend built for the **Banque Misr** backend challenge. Users can create, assign, track and search tasks. Every change is audited, users get in-app and e-mail notifications, and access is secured with JWT and role-based authorisation.
 
 ## ✨ Features
 
