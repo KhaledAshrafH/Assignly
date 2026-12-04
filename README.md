@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme-cover.webp" alt="Assignly cover" width="100%" />
+<img src="assets/Assignly Neon Task Management API_.png" alt="Assignly cover" width="100%" />
 
 # Assignly
 
