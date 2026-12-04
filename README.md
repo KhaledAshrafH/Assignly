@@ -1,294 +1,168 @@
+<div align="center">
+
+<img src="assets/readme-cover.webp" alt="Task Management System cover" width="100%" />
+
 # Task Management System
 
-## Overview
+**Secure Spring Boot REST API for tasks: JWT auth, assignment, search, history and e-mail notifications.**
 
-The **Task Management System** is a robust backend application designed to manage tasks efficiently. It provides a RESTful API for performing CRUD operations on tasks, user authentication and authorization, and additional features such as validation, error handling, search and filtering, and email notifications.
+<p>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white" alt="Spring Security" />
+  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/MapStruct-B03A2E?style=for-the-badge" alt="MapStruct" />
+</p>
 
-## Features
+<a href="https://github.com/KhaledAshrafH/Task-Management-System/issues"><b>Report an Issue</b></a>
 
-- **Task Management APIs**: 
-  - CRUD operations for managing tasks.
-  - Each task includes a title, description, status (e.g., todo, in progress, done), priority, and due date.
+</div>
 
-- **User  Authentication and Authorization**: 
-  - JWT-based authentication with Spring Security.
-  - Role-based access control (e.g., admin, regular user) to enforce authorization rules.
+---
 
-- **Validation and Error Handling**: 
-  - Input validation to ensure data integrity and consistency.
-  - Meaningful error messages for invalid requests or server errors.
+## 📖 About
 
-- **Search and Filtering**: 
-  - Endpoints for searching tasks based on criteria such as title, description, status, and due date.
-  - Filtering options to narrow down task lists.
+**Task Management System** is a production-style REST backend built for the **Banque Misr** backend challenge. Users can create, assign, track and search tasks. Every change is audited, users get in-app and e-mail notifications, and access is secured with JWT and role-based authorisation.
 
-- **Email Notifications**: 
-  - Send email notifications for upcoming task deadlines or important updates.
-  - Configurable SMTP settings for email integration.
+## ✨ Features
 
-- **Pagination Support**: 
-  - Efficient management of large datasets by supporting pagination in API responses.
+- **Authentication**: register, log in and log out with JWT. Tokens are persisted and revoked on logout.
+- **Roles**: `ADMIN` and `USER`. Admins can assign tasks to anyone and list all users. Regular users only see tasks assigned to them.
+- **Task CRUD**: title, description, **status** (`TODO`, `IN_PROGRESS`, `DONE`), **priority** (`LOW`, `MEDIUM`, `HIGH`) and due date, with **soft delete**.
+- **Search and filtering** with JPA Specifications: by title, description, status, priority and a due-date range.
+- **Pagination** for "created by me", "assigned to me" and admin listings.
+- **Task history**: every create, update and delete is logged and can be queried per task or per user.
+- **Notifications**: stored in-app (mark as read, delete) and also sent by **HTML e-mail**. For now every e-mail goes to a fixed test address (`// for test only` in `NotificationServiceImpl`). Switch to the commented-out line above it to e-mail each user.
+- **Validation and global exception handling** with clear error messages.
+- **Unit tests** for the auth and task controllers and services with JUnit 5 and Mockito.
+- **Swagger UI** documentation.
 
-- **Unit Testing**: 
-  - Comprehensive unit tests to ensure the reliability and correctness of the application.
-  - Uses JUnit and Mockito for testing service and controller layers.
+## 🔌 API Overview
 
-- **Exception Handling**: 
-  - Custom exceptions to handle various error cases gracefully.
-  - Global exception handler to provide meaningful error responses.
+<details>
+<summary><b>Authentication</b></summary>
 
-## Technology Stack
+| Method | Endpoint |
+|---|---|
+| `POST` | `/api/v1/auth/register` |
+| `POST` | `/api/v1/auth/login` |
+| `POST` | `/api/v1/auth/logout` |
 
-- **Java 17**
-- **Spring Boot 3.3.5**
-- **Spring Data JPA**
-- **Hibernate**
-- **Spring Security**
-- **MySQL**
-- **Lombok**
-- **MapStruct**
-- **JUnit and Mockito for Testing**
+</details>
 
-## Project Structure
+<details>
+<summary><b>Tasks</b></summary>
 
+| Method | Endpoint | Notes |
+|---|---|---|
+| `POST` | `/api/v1/tasks` | Create a task |
+| `POST` | `/api/v1/tasks/assign` | Admin: create and assign to a user |
+| `GET` | `/api/v1/tasks` | All tasks (paginated) |
+| `GET` | `/api/v1/tasks/{id}` | Task details |
+| `PUT` | `/api/v1/tasks/{id}` | Update |
+| `DELETE` | `/api/v1/tasks/{id}` | Soft delete |
+| `GET` | `/api/v1/tasks/created` | Tasks I created |
+| `GET` | `/api/v1/tasks/assigned` | Tasks assigned to me |
+| `GET` | `/api/v1/tasks/assigned/{userId}` | Tasks assigned to a user |
+| `GET` | `/api/v1/tasks/search` | Search and filter |
+| `GET` | `/api/v1/tasks/{taskId}/history` | Audit trail |
+
+</details>
+
+<details>
+<summary><b>Users and notifications</b></summary>
+
+| Method | Endpoint |
+|---|---|
+| `GET` | `/api/v1/admin/users` |
+| `GET` | `/api/v1/users/me/history` |
+| `GET` | `/api/v1/users/me/notifications` |
+| `GET` | `/api/v1/users/{userId}/notifications` |
+| `PUT` | `/api/v1/users/me/notifications/{notificationId}` |
+| `DELETE` | `/api/v1/users/me/notifications/{notificationId}` |
+
+</details>
+
+## 🛠️ Tech Stack
+
+| Area | Technologies |
+|---|---|
+| **Language** | Java 17 |
+| **Framework** | Spring Boot 3.3 (Web, Validation, Mail) |
+| **Security** | Spring Security, JWT (jjwt), Role-based access (ADMIN / USER) |
+| **Persistence** | Spring Data JPA, JPA Specifications, Hibernate, MySQL |
+| **Mapping** | MapStruct, Lombok |
+| **Testing** | JUnit 5, Mockito, Spring Security Test |
+| **API docs** | springdoc-openapi (Swagger UI) |
+| **Build** | Maven (wrapper included) |
+
+## 📁 Project Structure
+
+```text
+src/main/java/banquemisr/challenge05/taskmanagementsystem
+├── config/        # application beans
+├── controller/    # Auth, Task, User controllers
+├── domain/
+│   ├── dto/       # request / response DTOs
+│   ├── entity/    # User, Task, TaskHistory, Notification, Token
+│   ├── enums/     # TaskStatus, TaskPriority, UserRole, ActionType, …
+│   └── mapper/    # MapStruct mappers
+├── exception/     # custom exceptions + GlobalExceptionHandler
+├── repository/    # Spring Data JPA (+ Specifications)
+├── security/      # JWT filter & service, logout, SecurityConfig
+├── service/       # business logic (+ impl/)
+└── util/
+src/test/java/...  # controller & service unit tests
 ```
-task-management-system/
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── banquemisr/
-│   │           └── challenge05/
-│   │               └── taskmanagementsystem/
-│   │                   ├── config
-│   │                   ├── controller
-│   │                   ├── domain
-│   │                   │   ├── dto
-│   │                   │   ├── enums
-│   │                   │   ├── mapper
-│   │                   │   └── entity
-│   │                   ├── exception
-│   │                   ├── repository
-│   │                   ├── security
-│   │                   ├── service
-│   │                   └── util
-│   │                   └── ServletInitializer.java
-│   │                   └── TaskManagementSystemApplication.java
-│   ├── test/
-│   │   └── java/
-│   │       └── banquemisr/
-│   │           └── challenge05/
-│   │               └── taskmanagementsystem
-│   │                   ├── controller/     (Test classes for controllers)
-│   │                   ├── service/        (Test classes for services)
-│   │                   └── TaskManagementSystemApplicationTests.java (Main test class)
-│   └── resources/      (Configuration files and other resources)
-│       └── application.properties
-└── pom.xml               (Project configuration file with dependencies)
-```
 
-## Database Setup
-
-1. **Create the Database**: 
-   - Create a new MySQL database named `task_management_system_db`.
-
-2. **Schema Creation**: 
-   - The application uses Spring Data JPA and Hibernate to automatically create the necessary tables based on the defined entity classes. Upon the first run, the schema will be generated.
-
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Java 17 or higher
-- MySQL Server
-- Maven
-- An IDE (e.g., IntelliJ IDEA, Eclipse)
+- JDK 17+
+- MySQL 8
+- Maven 3.6+ (or the bundled `./mvnw`)
 
-### Installation Steps
+### Setup
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/KhaledAshrafH/task-management-system.git
-   cd task-management-system
-   ```
+```bash
+git clone https://github.com/KhaledAshrafH/Task-Management-System.git
+cd Task-Management-System
+```
 
-2. **Configure Database Connection:**
-   Open `src/main/resources/application.properties` and configure the database settings:
-   ```properties
-      spring.application.name=Task Management System
+Create the database `task_management_system_db`, then configure your credentials (environment variables are recommended):
 
-      server.port=8083
-      
-      spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-      spring.datasource.url=jdbc:mysql://localhost:3306/task_management_system_db
-      spring.datasource.username=root
-      spring.datasource.password=
-      
-      spring.jpa.hibernate.ddl-auto=update
-      spring.jpa.show-sql=true
-      spring.jpa.database=mysql
-      spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
-      
-      security.jwt.secret-key=3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420 f8e8bcd0a7567c272e007b
-      security.jwt.expiration-time=86400000 # a day
-      
-      spring.mail.host=smtp.gmail.com
-      spring.mail.port=587
-      spring.mail.username=hotelhuborg@gmail.com
-      spring.mail.password=sols uwdt trzn frhs
-      spring.mail.properties.mail.smtp.auth=true
-      spring.mail.properties.mail.smtp.starttls.enable=true
-   ```
-3. **Build the Project:**
-   ```bash
-   mvn clean install
-   ```
+```properties
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+security.jwt.secret-key=${JWT_SECRET}
+spring.mail.username=${MAIL_USERNAME}
+spring.mail.password=${MAIL_APP_PASSWORD}
+```
 
-4. Run the Application:
-    ```bash
-    mvn spring-boot:run\
-    ```
+### Run and test
 
-## Admin Setup
+```bash
+./mvnw spring-boot:run    # http://localhost:8083
+./mvnw test               # unit tests
+```
 
-After running the application, you can manually create an admin user by using a database client or through the application’s registration endpoint. For testing purposes, you can register any user using the `/api/v1/auth/register` endpoint.
+The 26 controller and service unit tests run without a database. `TaskManagementSystemApplicationTests` loads the full Spring context, so it needs MySQL running.
 
-## Seed Data
+Swagger UI: <http://localhost:8083/swagger-ui.html>
 
-The application includes seed data to cover various use cases. You can populate the database with initial tasks and users by calling the appropriate endpoints after starting the application.
+> [!TIP]
+> To create an admin, register a user and then set their `role` to `ADMIN` in the `users` table.
 
-## API Documentation
+## 📄 License
 
-The API documentation is available through Swagger UI. Once the application is running, navigate to:
-    ```
-    http://localhost:8083/swagger-ui.html
-    ```
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
-## Endpoints Overview
+---
 
-### Authentication API
-
-- **User  Registration**:
-  - `POST /api/v1/auth/register`
-    - **Request Body**: `RegistrationRequestDTO`
-    - **Description**: Create a new user account.
-    - **Response**: `AuthenticationResponseDTO` (201 Created)
-
-- **User  Authentication**:
-  - `POST /api/v1/auth/login`
-    - **Request Body**: `LoginRequestDTO`
-    - **Description**: Authenticate a user and return a JWT.
-    - **Response**: `AuthenticationResponseDTO` (200 OK)
-
-- **User  Logout**:
-  - `POST /api/v1/auth/logout`
-    - **Description**: Logout the user.
-    - **Response**: No content (204 No Content)
-
-### User API
-
-- **Get All Users**:
-  - `GET /api/v1/admin/users`
-    - **Description**: Get all users (admin only).
-    - **Response**: List of `User  ResponseDTO` (200 OK)
-
-- **Get User Task History**:
-  - `GET /api/v1/users/me/history`
-    - **Description**: Get task history for the current user.
-    - **Response**: List of `TaskHistoryResponseDTO` (200 OK)
-
-- **Get All Notifications for Current User**:
-  - `GET /api/v1/users/me/notifications`
-    - **Description**: Get all notifications for the current user.
-    - **Response**: List of `NotificationResponseDTO` (200 OK)
-
-- **Get All Notifications for Specific User**:
-  - `GET /api/v1/users/{userId}/notifications`
-    - **Path Variable**: `userId`
-    - **Description**: Get all notifications for a specific user.
-    - **Response**: List of `NotificationResponseDTO` (200 OK)
-
-- **Delete Notification**:
-  - `DELETE /api/v1/users/me/notifications/{notificationId}`
-    - **Path Variable**: `notificationId`
-    - **Description**: Delete a notification by ID.
-    - **Response**: No content (204 No Content)
-
-- **Mark Notification as Read**:
-  - `PUT /api/v1/users/me/notifications/{notificationId}`
-    - **Path Variable**: `notificationId`
-    - **Description**: Mark a notification as read.
-    - **Response**: Message indicating success (200 OK)
-
-### Task API
-
-- **Create Task**:
-  - `POST /api/v1/tasks`
-    - **Request Body**: `TaskCreationDTO`
-    - **Description**: Create a new task.
-    - **Response**: `TaskResponseDTO` (201 Created)
-
-- **Assign Task**:
-  - `POST /api/v1/tasks/assign`
-    - **Request Body**: `TaskCreationDTO`
-    - **Description**: Assign a new task (admin only).
-    - **Response**: `TaskResponseDTO` (201 Created)
-
-- **Update Task**:
-  - `PUT /api/v1/tasks/{id}`
-    - **Path Variable**: `id`
-    - **Request Body**: `TaskUpdateDTO`
-    - **Description**: Update an existing task.
-    - **Response**: `TaskResponseDTO` (200 OK)
-
-- **Get Task by ID**:
-  - `GET /api/v1/tasks/{id}`
-    - **Path Variable**: `id`
-    - **Description**: Retrieve a specific task by ID.
-    - **Response**: `TaskResponseDTO` (200 OK)
-
-- **Get All Tasks**:
-  - `GET /api/v1/tasks`
-    - **Query Parameters**: `page`, `size`
-    - **Description**: Retrieve all tasks (admin only, supports pagination).
-    - **Response**: List of `TaskResponseDTO` (200 OK)
-
-- **Get All Created Tasks**:
-  - `GET /api/v1/tasks/created`
-    - **Query Parameters**: `page`, `size`
-    - **Description**: Retrieve all tasks created by the current user (supports pagination).
-    - **Response**: List of `TaskResponseDTO` (200 OK )
-
-- **Get All Assigned Tasks**:
-  - `GET /api/v1/tasks/assigned`
-    - **Query Parameters**: `page`, `size`
-    - **Description**: Retrieve all tasks assigned to the current user (supports pagination).
-    - **Response**: List of `TaskResponseDTO` (200 OK)
-
-- **Get All Assigned Tasks for User**:
-  - `GET /api/v1/tasks/assigned/{userId}`
-    - **Path Variable**: `userId`
-    - **Query Parameters**: `page`, `size`
-    - **Description**: Retrieve all tasks assigned to a specific user (supports pagination).
-    - **Response**: List of `TaskResponseDTO` (200 OK)
-
-- **Delete Task by ID**:
-  - `DELETE /api/v1/tasks/{id}`
-    - **Path Variable**: `id`
-    - **Description**: Delete a task by ID.
-    - **Response**: No content (204 No Content)
-
-- **Search and Filter Tasks**:
-  - `GET /api/v1/tasks/search`
-    - **Query Parameters**: `title`, `desc`, `status`, `priority`, `from`, `to`
-    - **Description**: Search and filter tasks based on various criteria.
-    - **Response**: List of `TaskResponseDTO` (200 OK)
-
-- **Get Task History**:
-  - `GET /api/v1/tasks/{taskId}/history`
-    - **Path Variable**: `taskId`
-    - **Description**: Get the history of a specific task.
-    - **Response**: List of `TaskHistoryResponseDTO` (200 OK)
-
-## Conclusion
-
-The Task Management System is a comprehensive solution for managing tasks with a focus on security, usability, and maintainability. By following the instructions above, you can set up and interact with the API effectively. The inclusion of unit tests and exception handling ensures a robust application design. For any issues or contributions, feel free to open an issue or pull request on the GitHub repository.
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
